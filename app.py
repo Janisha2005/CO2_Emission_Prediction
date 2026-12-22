@@ -23,8 +23,7 @@ if not MODEL_PATH.is_file():
 try:
     pipe = load_pipeline()
 except Exception as error:
-    st.error("The trained pipeline could not be loaded.")
-    st.exception(error)
+    st.error("The trained pipeline could not be loaded. Verify that the artifact matches the installed scikit-learn version.")
     st.stop()
 
 st.markdown(
@@ -58,4 +57,3 @@ if st.button("Predict CO₂ Emission"):
         st.caption("This is a model estimate for the supplied vehicle inputs, not a certified emissions measurement.")
     except Exception as error:
         st.error("Prediction failed. Check the model file and expected feature schema.")
-        st.exception(error)

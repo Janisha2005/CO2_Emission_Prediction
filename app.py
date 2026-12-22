@@ -22,8 +22,8 @@ if not MODEL_PATH.is_file():
 
 try:
     pipe = load_pipeline()
-except Exception as error:
-    st.error("The trained pipeline could not be loaded. Verify that the artifact matches the installed scikit-learn version.")
+except Exception as exc:
+    st.error(f"The trained pipeline could not be loaded ({type(exc).__name__}). Verify that the artifact matches the installed scikit-learn version.")
     st.stop()
 
 st.markdown(
@@ -53,7 +53,10 @@ if st.button("Predict CO₂ Emission"):
 
     try:
         prediction = float(pipe.predict(input_data)[0])
+        if not np.isfinite(prediction):
+            st.error("The model returned a non-finite prediction. Check the input values and trained pipeline.")
+            st.stop()
         st.success(f"Predicted CO₂ Emission: {prediction:.2f} g/km")
         st.caption("This is a model estimate for the supplied vehicle inputs, not a certified emissions measurement.")
-    except Exception as error:
-        st.error("Prediction failed. Check the model file and expected feature schema.")
+    except Exception as exc:
+        st.error(f"Prediction failed ({type(exc).__name__}). Check the model file and expected feature schema.")

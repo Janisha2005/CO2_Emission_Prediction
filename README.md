@@ -1,5 +1,13 @@
 # Vehicle CO₂ Emission Prediction
 
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Polynomial_Regression-Model-6C63FF?style=flat-square" alt="Polynomial Regression">
+  <img src="https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="Scikit-learn">
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
+</p>
+
+
 A regression-based project that estimates vehicle carbon dioxide emissions from engine and fuel-consumption characteristics. A trained scikit-learn pipeline is used by a Streamlit application to generate interactive predictions.
 
 ## Problem statement
